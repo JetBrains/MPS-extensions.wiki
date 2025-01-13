@@ -12,3 +12,17 @@ For layouting the diagrams, the [Eclipse Layout Kernel](https://eclipse.dev/elk/
 - [Questions (gitter)](https://app.gitter.im/#/room/#eclipse_elk:gitter.im)
 
 There is a list of open issues for the language: [Diagram: Meta Issue](https://github.com/JetBrains/MPS-extensions/issues/120).
+
+You can export diagrams for debugging, by including _diagram_lib ("org.eclipse.elk:org.eclipse.elk.graph.json:0.9.1")_ in the build script and creating stubs for those new JAR files in _de.itemis.mps.editor.diagram.runtime_.
+To export them as JSON files add the following code to _ElkLayouter#layoutOnce_ after _buildKGraph_():
+```java
+try { 
+  PrintWriter writer = new  PrintWriter(new File(yourLocation)); 
+  writer.write(ElkGraphJson.forGraph(graph).toJson()); 
+  writer.flush(); 
+  writer.close(); 
+} catch (FileNotFoundException e) { 
+  <no statements> 
+}
+```
+
