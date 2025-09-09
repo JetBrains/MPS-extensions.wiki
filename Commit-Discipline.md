@@ -3,6 +3,9 @@ When preparing a pull request for merging, squash commits to only leave meaningf
 You can squash your commits into one by performing the following Git commands (or their equivalents from within an IDE):
 
 ```sh
+# revert any modifications and delete untracked files in the repository to start from a clean state
+git reset --hard && git clean -dfx
+
 # get the latest state from the server
 git fetch
 
